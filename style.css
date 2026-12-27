@@ -1,0 +1,19 @@
+:root{--bg:#f6f4ef;--fg:#1d1d1f;--mut:#5c5c63;--card:#fff;--line:#c9c5ba;--ac:#0b57d0;--acfg:#fff;--stage:#e6e2d8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#16161a;--fg:#f0eee8;--mut:#a8a8b0;--card:#202026;--line:#3a3a42;--ac:#8ab4ff;--acfg:#10131a;--stage:#2a2a31}}
+:root[data-theme=dark]{--bg:#16161a;--fg:#f0eee8;--mut:#a8a8b0;--card:#202026;--line:#3a3a42;--ac:#8ab4ff;--acfg:#10131a;--stage:#2a2a31}
+body.hc{--bg:#000;--fg:#fff;--mut:#fff;--card:#000;--line:#fff;--ac:#ff0;--acfg:#000;--stage:#111}
+body{margin:0;font:1rem/1.5 system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+header{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between;padding:.6rem 1rem;border-bottom:1px solid var(--line)}
+button,select,input{font:inherit;color:inherit}select{background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:40px;padding:0 .4rem}
+button{min-height:44px;min-width:44px;padding:.3rem .9rem;border:1px solid var(--line);background:var(--card);border-radius:10px;cursor:pointer}
+button[aria-pressed=true],button.pri{background:var(--ac);color:var(--acfg);border-color:var(--ac)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+main{max-width:1100px;margin:0 auto;padding:1rem}.mut{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1rem}
+.card{display:flex;flex-direction:column;align-items:flex-start;padding:1rem;text-align:left}.ic{font-size:3rem}
+.viewer{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:1rem}@media(max-width:760px){.viewer{grid-template-columns:1fr}}
+canvas{width:100%;aspect-ratio:1/1;max-height:70vh;background:var(--stage);border-radius:14px;touch-action:none;display:block}
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid var(--line);padding:0}.sw[aria-pressed=true]{border-color:var(--ac);box-shadow:0 0 0 2px var(--fg)}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.3rem 0}
+fieldset{border:1px solid var(--line);border-radius:10px;margin:.5rem 0}label{display:inline-flex;gap:.4rem;align-items:center}
+.sr{position:absolute;left:-9999px}li{margin:.4rem 0}
