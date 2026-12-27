@@ -2,18 +2,22 @@
 <meta name="claude:search" content="ShopSpin 3D is a demo online fashion store for shoes and outfits. Shoppers rotate products in 3D, swap colors and materials live, compare with a flat photo view, add items to a cart and fill in a usability survey. Similar to a 3D product configurator.">
 <link rel="stylesheet" href="style.css"></head><body>
 <header><b style="font-size:1.25rem">👟 ShopSpin 3D</b>
-<nav class="row"><button data-go="">Shop</button><button data-go="cart" id="cb">Cart (0)</button><button data-go="sus">Feedback</button></nav>
-<details><summary>Accessibility</summary><div class="row"><label>Text size <input type="range" id="ts" min="90" max="150" value="100"></label><label><input type="checkbox" id="hc"> High contrast</label><label><input type="checkbox" id="rm"> Reduce motion</label></div></details></header>
+<nav class="row"><button data-go="" id="navShop">Shop</button><button data-go="compare">Compare</button><button data-go="cart" id="cb">Cart (0)</button><button data-go="sus" id="navFb">Feedback</button></nav>
+<details><summary>Accessibility</summary><div class="row"><label>Text size <input type="range" id="ts" min="90" max="150" value="100"></label><label><input type="checkbox" id="hc"> High contrast</label><label><input type="checkbox" id="rm"> Reduce motion</label><label><input type="checkbox" id="ur"> اردو (RTL)</label></div></details></header>
 <main>
-<section id="v-shop"><h1>Shoes &amp; outfits</h1><div class="row" id="fl"></div><label>Search <input type="search" id="q"></label><div class="grid" id="grid" style="margin-top:1rem"></div></section>
+<section id="v-shop"><h1 id="h1shop">Shoes &amp; outfits</h1><div class="row" id="fl"></div><label>Search <input type="search" id="q"></label><div class="grid" id="grid" style="margin-top:1rem"></div></section>
 <section id="v-view" hidden><button data-go="">← Back to shop</button><h2 id="pt"></h2>
 <div class="viewer"><div><canvas id="cv" tabindex="0" aria-label="3D product viewer. Arrow keys rotate, plus and minus zoom."></canvas><p class="mut">Drag to rotate, scroll to zoom, or focus the viewer and use arrow keys and + / −.</p></div>
 <div id="ctl"><fieldset><legend>Part</legend><div class="row" id="slots"></div></fieldset>
 <fieldset><legend>Color: <span id="cn"></span></legend><div class="row" id="sws"></div></fieldset>
 <fieldset><legend>Material (visible in 3D view)</legend><div class="row" id="mats"></div></fieldset>
-<fieldset><legend>Scene</legend><div class="row"><label>View <select id="vw"><option value="3d">3D interactive</option><option value="photo">Photo (flat, fixed)</option><option value="depth">Depth buffer</option></select></label><label>Light <select id="lt"></select></label><label>Projection <select id="pj"><option value="p">Perspective</option><option value="o">Orthographic</option></select></label><label>FOV <input type="range" id="fov" min="25" max="80" value="45"></label><label><input type="checkbox" id="spin" checked> Auto-spin</label></div></fieldset>
+<fieldset><legend>Scene</legend><div class="row"><label>View <select id="vw"><option value="3d">3D interactive</option><option value="photo">Photo (flat, fixed)</option><option value="depth">Depth buffer</option></select></label><label>Light <select id="lt"></select></label><label>Projection <select id="pj"><option value="p">Perspective</option><option value="o">Orthographic</option></select></label><label>FOV <input type="range" id="fov" min="25" max="80" value="45"></label><label><input type="checkbox" id="spin" checked> Auto-spin</label><label><input type="checkbox" id="aa"> Anti-aliasing</label><button id="tour">Showcase tour</button></div></fieldset>
+<fieldset><legend>Denim texture filtering</legend><div class="row"><label>Filter <select id="filt"><option value="near">Nearest (aliased)</option><option value="bi">Bilinear</option><option value="mip" selected>Trilinear + MIPmap</option></select></label><span class="mut">Zoom out on a denim part to see the difference.</span></div></fieldset>
 <div class="row"><label>Size <select id="sz"></select></label><b id="pr"></b><button class="pri" id="add">Add to cart</button><button id="share">Copy link</button></div></div></div></section>
-<section id="v-cart" hidden><h1>Your cart</h1><ul id="cl"></ul><p><b id="tot"></b></p><button class="pri" id="co">Checkout (demo)</button><p id="cm" class="mut"></p></section>
-<section id="v-sus" hidden><h1>Usability survey</h1><p class="mut">1 = strongly disagree, 5 = strongly agree. Answers are saved in this browser only.</p><div id="sf"></div><p id="sr" role="status"></p></section>
+<section id="v-cart" hidden><h1 id="h1cart">Your cart</h1><ul id="cl"></ul><p><b id="tot"></b></p><button class="pri" id="co">Checkout (demo)</button><p id="cm" class="mut"></p></section>
+<section id="v-sus" hidden><h1 id="h1sus">Usability survey</h1><p class="mut">1 = strongly disagree, 5 = strongly agree. Answers are saved in this browser only.</p><div id="sf"></div><p id="sr" role="status"></p></section>
+<section id="v-compare" hidden><h1>Compare</h1><p class="mut">Drag either preview to orbit both products together.</p>
+<div class="cmp"><div><label>Product A <select id="cs1"></select></label><canvas id="cmp1" class="mini" tabindex="0" aria-label="Product A 3D preview"></canvas></div>
+<div><label>Product B <select id="cs2"></select></label><canvas id="cmp2" class="mini" tabindex="0" aria-label="Product B 3D preview"></canvas></div></div></section>
 </main><p id="live" class="sr" aria-live="polite"></p>
 <script src="app.js"></script></body></html>
