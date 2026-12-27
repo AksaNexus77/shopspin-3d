@@ -21,7 +21,14 @@ halves of the course in one shippable product.
 - **Live customization**: 8 named colors x 5 materials (leather, suede,
   cotton, denim, rubber), applied per body part
 - **Scene controls**: 3 lighting rigs, perspective/orthographic projection,
-  FOV slider
+  FOV slider, an anti-aliasing (supersampling) toggle
+- **Showcase tour**: an animated camera fly-around driven by a quadratic
+  Bézier curve over yaw/pitch/distance
+- **Texture filtering demo**: the denim material uses a real mip-mapped
+  bitmap texture with a Nearest / Bilinear / Trilinear+MIPmap selector, so
+  you can show aliasing vs. filtered zoom live
+- **Compare page**: two products side by side in independent WebGL
+  contexts, sharing one synchronized orbit
 - **View modes**: 3D interactive, flat Photo (the "control group" for your
   study), and a Depth-buffer debug view
 - **Cart and demo checkout**, persisted in `localStorage`
@@ -30,6 +37,8 @@ halves of the course in one shippable product.
 - **Accessibility**: adjustable text size, high-contrast mode, reduced-motion
   toggle, full keyboard control, 44px touch targets, live-region
   announcements
+- **Urdu / RTL toggle**: switches key headings and nav labels to Urdu and
+  flips the page direction (partial localization — see Limitations)
 
 ## Graphics implementation notes
 
@@ -42,6 +51,16 @@ halves of the course in one shippable product.
   diffuse + specular) with per-material parameters, plus a flat-shaded
   "photo" mode and a depth-visualization mode, all in one shader selected by
   a uniform.
+- Four materials (leather, suede, cotton, rubber) use procedural noise for
+  their surface variation; **denim uses a real `gl.generateMipmap` texture**
+  (a small canvas-drawn weave pattern) so the Nearest/Bilinear/Trilinear
+  selector demonstrates genuine texture filtering and MIPmapping, not a
+  simulation.
+- The **renderer is a factory function** (`initRenderer(canvas)`), so the
+  main viewer and the two Compare-page canvases each get their own WebGL2
+  context, program, and mesh buffers.
+- The **showcase tour** interpolates camera yaw, pitch, and distance along a
+  hand-written quadratic Bézier curve (`bez()` in `app.js`).
 
 ## Running it
 
@@ -77,9 +96,13 @@ shopspin3d/
 - Survey and cart data are stored only in the current browser
   (`localStorage`); there is no backend/database. For a real multi-participant
   study, export or wire this to a service such as Supabase.
-- Not yet implemented: Urdu/RTL localization, MIPmapping, a Bézier-curve
-  showcase camera animation, an anti-aliasing toggle, and a side-by-side
-  compare page.
+- Urdu localization currently covers the main nav labels and section
+  headings, not the full UI (product names, material names, survey
+  questions). Treat it as a demonstration of RTL/internationalization
+  support rather than a finished translation.
+- The anti-aliasing toggle works by rendering at a higher internal
+  resolution and letting the browser downsample it (supersampling), rather
+  than multisampling (MSAA) at the GL level.
 
 ## Suggested usability study
 
