@@ -17,3 +17,6 @@ canvas{width:100%;aspect-ratio:1/1;max-height:70vh;background:var(--stage);borde
 .row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.3rem 0}
 fieldset{border:1px solid var(--line);border-radius:10px;margin:.5rem 0}label{display:inline-flex;gap:.4rem;align-items:center}
 .sr{position:absolute;left:-9999px}li{margin:.4rem 0}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:1rem}@media(max-width:600px){.cmp{grid-template-columns:1fr}}
+.cmp select{width:100%}.mini{aspect-ratio:1/1;max-height:none}
+[dir=rtl] .card,[dir=rtl] header{text-align:right}
